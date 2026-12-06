@@ -1,0 +1,15 @@
+{
+  "name": "fammake",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fammake — product photo to Revit family preview",
+  "scripts": {
+    "dev:server": "cd server && node server.js",
+    "dev:client": "cd client && vite",
+    "build": "cd client && npm ci && npm run build",
+    "install:all": "cd server && npm ci && cd ../client && npm ci"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

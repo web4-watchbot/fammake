@@ -16,8 +16,8 @@ const PORT = process.env.PORT || 4000;
 app.use(cors());
 app.use(express.json({ limit: "8mb" }));
 
-const UPLOAD_DIR = process.env.VERCEL ? "/tmp" : path.join(__dirname, "..", "data", "uploads");
-const JOB_DIR = process.env.VERCEL ? "/tmp" : path.join(__dirname, "..", "data", "jobs");
+const UPLOAD_DIR = process.env.VERCEL === "1" ? "/tmp" : path.join(__dirname, "..", "data", "uploads");
+const JOB_DIR = process.env.VERCEL === "1" ? "/tmp" : path.join(__dirname, "..", "data", "jobs");
 await fs.mkdir(UPLOAD_DIR, { recursive: true });
 await fs.mkdir(JOB_DIR, { recursive: true });
 
@@ -25,10 +25,6 @@ const upload = multer({ dest: UPLOAD_DIR, limits: { fileSize: 12 * 1024 * 1024 }
 
 // In-memory job store (resettable on restart). Keys = job id.
 const jobs = new Map();
-
-// ---------------------------------------------------------------------------
-// AI object identification + dimension estimation (offline local estimator)
-// ---------------------------------------------------------------------------
 // NOTE: Zero external LLM dependency for the MVP — works immediately. Swap in a
 // real vision-LLM call later.
 //
@@ -336,4 +332,7 @@ app.get("/api/download/:id", async (req, res) => {
   res.sendFile(rfaPath);
 });
 
-app.listen(PORT, () => console.log(`Fammake server listening on :${PORT}`));
+export { app };
+if (process.env.VERCEL !== "1") {
+  app.listen(PORT, () => console.log(`Fammake server listening on :${PORT}`));
+}

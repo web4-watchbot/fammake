@@ -3,7 +3,12 @@ import { Upload, Camera, Cube, Package, Download, AlertCircle, CheckCircle, Load
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
-const API = "http://localhost:4000";
+const API = (() => {
+  if (typeof window === "undefined") return "/api";
+  return window.location.origin === "http://localhost:5173" || window.location.origin === "http://127.0.0.1:5173"
+    ? "http://localhost:4000"
+    : "/api";
+})();
 
 const LABEL_COLORS = {
   Furniture: "bg-blue-50 text-blue-700 border-blue-100",
